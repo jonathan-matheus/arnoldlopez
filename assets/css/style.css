@@ -1,0 +1,100 @@
+body {
+    background-color: #0A0A0A;
+    color: #FAFAFA;
+    overflow-x: hidden;
+}
+
+/* Abstract Grid Background */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(18, 18, 18, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Scroll Reveal Utilities */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shimmer Effect */
+.shimmer-btn {
+    background: linear-gradient(90deg, #CCF32F 0%, #E5F97A 50%, #CCF32F 100%);
+    background-size: 200% auto;
+    color: #000;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.shimmer-btn:hover {
+    animation: shimmer 1.5s linear infinite;
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 10px 25px rgba(204, 243, 47, 0.4);
+}
+
+/* 3D Tilt & Glow Effects */
+.tilt-card {
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+.tilt-card-content {
+    transform: translateZ(40px); /* Makes content pop out */
+    transition: transform 0.3s ease-out;
+}
+.tilt-card:hover .tilt-card-content {
+    transform: translateZ(60px);
+}
+
+.glow-card {
+    position: relative;
+    overflow: hidden;
+}
+.glow-card::before {
+    content: '';
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(204,243,47,0.15) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+.glow-card:hover::before {
+    opacity: 1;
+}
+.glow-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Magnetic Button */
+.magnetic-btn {
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #404040; }

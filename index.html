@@ -72,108 +72,8 @@
     <!-- Icons -->
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 
-    <style>
-        body {
-            background-color: #0A0A0A;
-            color: #FAFAFA;
-            overflow-x: hidden;
-        }
-
-        /* Abstract Grid Background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-        }
-
-        /* Glassmorphism */
-        .glass {
-            background: rgba(18, 18, 18, 0.4);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Scroll Reveal Utilities */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Shimmer Effect */
-        .shimmer-btn {
-            background: linear-gradient(90deg, #CCF32F 0%, #E5F97A 50%, #CCF32F 100%);
-            background-size: 200% auto;
-            color: #000;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .shimmer-btn:hover {
-            animation: shimmer 1.5s linear infinite;
-            transform: scale(1.05) translateY(-2px);
-            box-shadow: 0 10px 25px rgba(204, 243, 47, 0.4);
-        }
-
-        /* 3D Tilt & Glow Effects */
-        .tilt-card {
-            transform-style: preserve-3d;
-            transform: perspective(1000px);
-            transition: transform 0.1s ease-out;
-            will-change: transform;
-        }
-        .tilt-card-content {
-            transform: translateZ(40px); /* Makes content pop out */
-            transition: transform 0.3s ease-out;
-        }
-        .tilt-card:hover .tilt-card-content {
-            transform: translateZ(60px);
-        }
-        
-        .glow-card {
-            position: relative;
-            overflow: hidden;
-        }
-        .glow-card::before {
-            content: '';
-            position: absolute;
-            top: var(--y, 50%);
-            left: var(--x, 50%);
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(204,243,47,0.15) 0%, transparent 60%);
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 0;
-        }
-        .glow-card:hover::before {
-            opacity: 1;
-        }
-        .glow-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Magnetic Button */
-        .magnetic-btn {
-            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0A0A0A; }
-        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #404040; }
-    </style>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="antialiased selection:bg-primary selection:text-black">
 
@@ -254,7 +154,7 @@
                 
                 <div class="tilt-card glass p-3 rounded-[3rem] border border-white/10 relative z-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                     <div class="tilt-card-content relative">
-                        <img src="3-redesign1/arnoldlopez.net_book_appointment/assets/Meet-Arnold-Lopez-1_2f058d82e2ca.png" alt="Arnold Lopez" class="w-full h-auto rounded-[2.5rem] grayscale-[20%] contrast-125 object-cover">
+                        <img src="assets/img/arnold-lopez.png" alt="Arnold Lopez" class="w-full h-auto rounded-[2.5rem] grayscale-[20%] contrast-125 object-cover">
                         
                         <!-- Floating Badge (Pops out in 3D) -->
                         <div class="absolute -bottom-8 -left-8 glass p-5 rounded-2xl border border-white/10 shadow-2xl flex items-center gap-4 transform translateZ(50px) hover:scale-105 transition-transform cursor-default">
@@ -409,7 +309,7 @@
                 <div class="lg:col-span-5 relative perspective-1000">
                     <div class="tilt-card glass p-2 rounded-3xl border border-white/10 relative z-10 shadow-2xl">
                         <div class="tilt-card-content">
-                            <img src="3-redesign1/arnoldlopez.net_book_appointment/assets/Meet-Arnold-Lopez-1_2f058d82e2ca.png" alt="Arnold Lopez" class="w-full h-auto rounded-2xl grayscale-[30%] object-cover">
+                            <img src="assets/img/arnold-lopez.png" alt="Arnold Lopez" class="w-full h-auto rounded-2xl grayscale-[30%] object-cover">
                         </div>
                     </div>
                     <!-- Overlay Card -->
@@ -696,97 +596,6 @@
     </footer>
 
     <!-- Scripts for Animations & Effects -->
-    <script>
-        // 1. Scroll Reveal Logic (Staggered)
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 50; // Triggers slightly earlier
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
-        }
-        window.addEventListener("scroll", reveal);
-        reveal(); // Trigger on load
-
-        // 2. Navbar Blur & Shrink on Scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('py-2', 'bg-surface/80', 'shadow-lg');
-                navbar.classList.remove('py-4');
-            } else {
-                navbar.classList.add('py-4');
-                navbar.classList.remove('py-2', 'bg-surface/80', 'shadow-lg');
-            }
-        });
-
-        // 3. 3D Tilt Effect for Cards
-        const tiltCards = document.querySelectorAll('.tilt-card');
-        tiltCards.forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                // Calculate rotation (max 10 degrees)
-                const rotateX = ((y - centerY) / centerY) * -8; 
-                const rotateY = ((x - centerX) / centerX) * 8;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-                card.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-                setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
-            });
-        });
-
-        // 4. Mouse Follow Glow Effect
-        const glowCards = document.querySelectorAll('.glow-card');
-        glowCards.forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--x', `${x}px`);
-                card.style.setProperty('--y', `${y}px`);
-            });
-        });
-
-        // 5. Magnetic Buttons
-        const magneticBtns = document.querySelectorAll('.magnetic-btn');
-        magneticBtns.forEach(btn => {
-            btn.addEventListener('mousemove', e => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                // Move button slightly towards mouse
-                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = `translate(0px, 0px) scale(1)`;
-            });
-        });
-
-        // 6. Subtle Parallax Background
-        document.addEventListener('mousemove', e => {
-            const mouseX = e.clientX / window.innerWidth - 0.5;
-            const mouseY = e.clientY / window.innerHeight - 0.5;
-            
-            document.querySelectorAll('.parallax-bg').forEach(bg => {
-                const speed = bg.getAttribute('data-speed') || 20;
-                const x = mouseX * speed;
-                const y = mouseY * speed;
-                bg.style.transform = `translate(${x}px, ${y}px)`;
-            });
-        });
-    </script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
